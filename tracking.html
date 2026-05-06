@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tracking Pengiriman | SITTA Universitas Terbuka</title>
+    <link rel="icon" type="image/png" href="img/ut_logo.png">
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="mobile-header">
+        <div style="display: flex; align-items: center; gap: 10px;">
+            <img src="img/ut_logo.png" alt="" style="width: 30px;">
+            <span style="font-weight: 700;">SITTA UT</span>
+        </div>
+        <button class="menu-toggle" id="sidebarToggle">
+            <i class="fas fa-bars"></i>
+        </button>
+    </div>
+    <div class="dashboard-wrapper">
+        <nav class="sidebar">
+            <h1><img src="img/ut_logo.png" alt="" style="width: 40px;"> SITTA</h1>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="dashboard.html" class="nav-link">
+                        <i class="fas fa-home" style="margin-right: 10px;"></i> Beranda
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="stok.html" class="nav-link">
+                        <i class="fas fa-book" style="margin-right: 10px;"></i> Informasi Bahan Ajar
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="tracking.html" class="nav-link active">
+                        <i class="fas fa-truck" style="margin-right: 10px;"></i> Tracking Pengiriman
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="laporan.html" class="nav-link">
+                        <i class="fas fa-chart-line" style="margin-right: 10px;"></i> Laporan
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="histori.html" class="nav-link">
+                        <i class="fas fa-history" style="margin-right: 10px;"></i> Histori Transaksi
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="profil.html" class="nav-link">
+                        <i class="fas fa-user" style="margin-right: 10px;"></i> Profil Saya
+                    </a>
+                </li>
+            </ul>
+            <div style="margin-top: auto;">
+                <a href="index.html" class="nav-link">
+                    <i class="fas fa-sign-out-alt" style="margin-right: 10px;"></i> Keluar
+                </a>
+            </div>
+        </nav>
+
+        <main class="main-content">
+            <header class="header">
+                <div class="greeting">
+                    <h2>Lacak Pengiriman</h2>
+                    <p style="color: var(--text-muted);">Pantau status pengiriman bahan ajar anda</p>
+                </div>                <div class="user-profile" onclick="window.location.href='profil.html'" style="display: flex; align-items: center; gap: 15px;">
+                    <span id="userName" style="font-weight: 500;">Admin UT</span>
+                    <div style="width: 45px; height: 45px; background: var(--primary-yellow); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--primary-blue); font-weight: bold;">
+                        AU
+                    </div>
+                </div>
+            </header>            </header>
+
+            <section id="trackingSection" class="card">
+                <h3 style="margin-bottom: 20px;"><i class="fas fa-search-location"></i> Lacak Nomor DO</h3>
+                <div class="search-box">
+                    <input type="text" id="doNumberInput" placeholder="Masukkan Nomor Delivery Order (Contoh: 2023001234)">
+                    <button class="btn btn-primary" onclick="searchTracking()">Cari</button>
+                </div>
+
+                <div id="trackingResult" style="display: none; margin-top: 30px; border-top: 1px solid #eee; padding-top: 20px;">
+                    <div class="grid-2">
+                        <div>
+                            <p style="color: var(--text-muted);">Nama Mahasiswa</p>
+                            <h4 id="resNama" style="font-size: 1.2rem; margin-bottom: 15px;">-</h4>
+                            
+                            <p style="color: var(--text-muted);">Status Pengiriman</p>
+                            <div class="progress-container">
+                                <div style="display: flex; justify-content: space-between; font-size: 0.8rem; margin-bottom: 5px;">
+                                    <span id="resStatus">Dalam Perjalanan</span>
+                                    <span id="resPercent">60%</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div id="resProgressFill" class="progress-fill"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div>
+                            <p style="color: var(--text-muted);">Detail Ekspedisi</p>
+                            <p id="resEkspedisi" style="font-weight: 500;">-</p>
+                            
+                            <p style="color: var(--text-muted); margin-top: 10px;">Tanggal Kirim</p>
+                            <p id="resTanggal" style="font-weight: 500;">-</p>
+
+                            <p style="color: var(--text-muted); margin-top: 10px;">Total Pembayaran</p>
+                            <p id="resTotal" style="font-weight: 600; color: var(--primary-blue);">-</p>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 30px;">
+                        <h5>Riwayat Perjalanan</h5>
+                        <ul id="trackingHistory" style="list-style: none; margin-top: 15px;">
+                            <!-- Dynamic items -->
+                        </ul>
+                    </div>
+                </div>
+                <div id="noData" style="display: none; color: var(--error-red); text-align: center; margin-top: 20px;">
+                    Nomor DO tidak ditemukan.
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>

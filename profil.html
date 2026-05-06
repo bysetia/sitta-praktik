@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profil Pengguna | SITTA Universitas Terbuka</title>
+    <link rel="icon" type="image/png" href="img/ut_logo.png">
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="mobile-header">
+        <div style="display: flex; align-items: center; gap: 10px;">
+            <img src="img/ut_logo.png" alt="" style="width: 30px;">
+            <span style="font-weight: 700;">SITTA UT</span>
+        </div>
+        <button class="menu-toggle" id="sidebarToggle">
+            <i class="fas fa-bars"></i>
+        </button>
+    </div>
+    <div class="dashboard-wrapper">
+        <nav class="sidebar">
+            <h1><img src="img/ut_logo.png" alt="" style="width: 40px;"> SITTA</h1>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="dashboard.html" class="nav-link">
+                        <i class="fas fa-home" style="margin-right: 10px;"></i> Beranda
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="stok.html" class="nav-link">
+                        <i class="fas fa-book" style="margin-right: 10px;"></i> Informasi Bahan Ajar
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="tracking.html" class="nav-link">
+                        <i class="fas fa-truck" style="margin-right: 10px;"></i> Tracking Pengiriman
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="laporan.html" class="nav-link">
+                        <i class="fas fa-chart-line" style="margin-right: 10px;"></i> Laporan
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="histori.html" class="nav-link">
+                        <i class="fas fa-history" style="margin-right: 10px;"></i> Histori Transaksi
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="profil.html" class="nav-link active">
+                        <i class="fas fa-user" style="margin-right: 10px;"></i> Profil Saya
+                    </a>
+                </li>
+            </ul>
+            <div style="margin-top: auto;">
+                <a href="index.html" class="nav-link">
+                    <i class="fas fa-sign-out-alt" style="margin-right: 10px;"></i> Keluar
+                </a>
+            </div>
+        </nav>
+
+        <main class="main-content">
+            <header class="header">
+                <div class="greeting">
+                    <h2>Profil Pengguna</h2>
+                    <p style="color: var(--text-muted);">Informasi lengkap akun Anda</p>
+                </div>
+                <div class="user-profile" style="display: flex; align-items: center; gap: 15px;">
+                    <span id="headerUserName" style="font-weight: 500;">Admin UT</span>
+                    <div id="headerUserAvatar" style="width: 45px; height: 45px; background: var(--primary-yellow); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--primary-blue); font-weight: bold;">
+                        AU
+                    </div>
+                </div>
+            </header>
+
+            <section class="profile-container">
+               
+                <div class="profile-header-card">
+                    <div class="profile-avatar-large">
+                        <span id="profileAvatarLarge">AU</span>
+                    </div>
+                    <div class="profile-header-info">
+                        <h1 id="profileNama">Nama Pengguna</h1>
+                        <p id="profileRole" style=" font-weight: 600;">Role Pengguna</p>
+                        <p id="profileEmail" style=" font-size: 0.95rem;">email@example.com</p>
+                    </div>
+                </div>
+
+                <div class="profile-info-grid">
+                    <!-- Kartu Info 1: ID & Email -->
+                    <div class="profile-info-card">
+                        <div class="info-icon">
+                            <i class="fas fa-id-card"></i>
+                        </div>
+                        <div class="info-content">
+                            <h3>ID Pengguna</h3>
+                            <p id="profileId" class="info-value">-</p>
+                        </div>
+                    </div>
+
+                   
+                    <div class="profile-info-card">
+                        <div class="info-icon">
+                            <i class="fas fa-briefcase"></i>
+                        </div>
+                        <div class="info-content">
+                            <h3>Posisi</h3>
+                            <p id="profileRoleDetail" class="info-value">-</p>
+                        </div>
+                    </div>
+
+                  
+                    <div class="profile-info-card">
+                        <div class="info-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="info-content">
+                            <h3>Lokasi Kantor</h3>
+                            <p id="profileLokasi" class="info-value">-</p>
+                        </div>
+                    </div>
+
+            
+                    <div class="profile-info-card">
+                        <div class="info-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="info-content">
+                            <h3>Status Akun</h3>
+                            <p id="profileStatus" class="info-value">Aktif</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="profile-detail-section">
+                    <h2 style="margin-bottom: 20px; color: var(--primary-blue);">Informasi Lengkap</h2>
+                    <div class="profile-detail-table">
+                        <div class="detail-row">
+                            <div class="detail-label">ID Pengguna:</div>
+                            <div class="detail-value" id="detailId">-</div>
+                        </div>
+                        <div class="detail-row">
+                            <div class="detail-label">Nama Lengkap:</div>
+                            <div class="detail-value" id="detailNama">-</div>
+                        </div>
+                        <div class="detail-row">
+                            <div class="detail-label">Email:</div>
+                            <div class="detail-value" id="detailEmail">-</div>
+                        </div>
+                        <div class="detail-row">
+                            <div class="detail-label">Role/Jabatan:</div>
+                            <div class="detail-value" id="detailRole">-</div>
+                        </div>
+                        <div class="detail-row">
+                            <div class="detail-label">Lokasi Kantor:</div>
+                            <div class="detail-value" id="detailLokasi">-</div>
+                        </div>
+                        <div class="detail-row">
+                            <div class="detail-label">Tanggal Login Terakhir:</div>
+                            <div class="detail-value" id="detailLastLogin">-</div>
+                        </div>
+                    </div>
+                </div>
+
+                
+                <div class="profile-actions">
+                    <button class="btn btn-primary" style="width: auto; padding: 12px 30px; background: var(--primary-yellow); color: var(--primary-blue); font-weight: 600;">
+                        <i class="fas fa-edit"></i> Edit Profil
+                    </button>
+                    <button class="btn btn-primary" style="width: auto; padding: 12px 30px; background: #17a2b8; color: white; font-weight: 600;">
+                        <i class="fas fa-key"></i> Ubah Password
+                    </button>
+                    <button class="btn btn-primary" onclick="window.location.href='dashboard.html'" style="width: auto; padding: 12px 30px; background: #6c757d; color: white; font-weight: 600;">
+                        <i class="fas fa-arrow-left"></i> Kembali
+                    </button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/script.js"></script>
+    <script>
+       
+        document.addEventListener('DOMContentLoaded', () => {
+            const user = JSON.parse(localStorage.getItem('sitta_user')) || null;
+            
+            if (!user) {
+                window.location.href = 'index.html';
+                return;
+            }
+
+           
+            const initials = user.nama.split(' ').map(n => n.charAt(0)).join('').toUpperCase().slice(0, 2);
+
+         
+            document.getElementById('headerUserName').innerText = user.nama;
+            document.getElementById('headerUserAvatar').innerText = initials;
+
+          
+            document.getElementById('profileAvatarLarge').innerText = initials;
+            document.getElementById('profileNama').innerText = user.nama;
+            document.getElementById('profileRole').innerText = user.role;
+            document.getElementById('profileEmail').innerText = user.email;
+            document.getElementById('profileId').innerText = `#${String(user.id).padStart(4, '0')}`;
+            document.getElementById('profileRoleDetail').innerText = user.role;
+            document.getElementById('profileLokasi').innerText = user.lokasi;
+
+           
+            document.getElementById('detailId').innerText = `#${String(user.id).padStart(4, '0')}`;
+            document.getElementById('detailNama').innerText = user.nama;
+            document.getElementById('detailEmail').innerText = user.email;
+            document.getElementById('detailRole').innerText = user.role;
+            document.getElementById('detailLokasi').innerText = user.lokasi;
+           
+            
+            const lastLoginTime = localStorage.getItem('sitta_lastLogin') || new Date().toLocaleDateString('id-ID', {
+                weekday: 'long',
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+            document.getElementById('detailLastLogin').innerText = lastLoginTime;
+
+            
+            document.title = `Profil ${user.nama} | SITTA`;
+        });
+    </script>
+</body>
+</html>

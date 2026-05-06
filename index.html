@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | SITTA Universitas Terbuka</title>
+    <link rel="icon" type="image/png" href="img/ut_logo.png">
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="auth-container">
+        <div class="auth-card">
+            <img src="img/ut_logo.png" alt="Logo UT">
+            <h2>SITTA UT</h2>
+            <p style="margin-bottom: 20px; color: var(--text-muted);">Sistem kebutuhan proses pemesanan dan distribusi bahan ajar di UT</p>
+            
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" placeholder="Masukkan email anda" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="Masukkan password anda" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Login</button>
+            </form>
+
+            <div class="auth-links">
+                <a href="#" id="openLupa">Lupa Password?</a>
+                <a href="#" id="openDaftar">Daftar Akun</a>
+            </div>
+        </div>
+    </div>
+
+   
+    <div id="modalLupa" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h3>Lupa Password</h3>
+            <p>Silakan masukkan email Anda untuk mengatur ulang password.</p>
+            <div class="form-group" style="margin-top: 20px;">
+                <input type="email" placeholder="Email Terdaftar">
+            </div>
+            <button class="btn btn-primary">Kirim Instruksi</button>
+        </div>
+    </div>
+
+    <div id="modalDaftar" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h3>Daftar Akun Baru</h3>
+            <div class="form-group" style="margin-top: 20px;">
+                <label>Nama Lengkap</label>
+                <input type="text" placeholder="Nama Lengkap">
+            </div>
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" placeholder="Email Instansi">
+            </div>
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" placeholder="Buat Password">
+            </div>
+            <button class="btn btn-primary">Daftar Sekarang</button>
+        </div>
+    </div>
+
+    <div id="customAlert" class="alert alert-error">
+        <span id="alertMessage">Email/Password yang anda masukkan salah</span>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>
